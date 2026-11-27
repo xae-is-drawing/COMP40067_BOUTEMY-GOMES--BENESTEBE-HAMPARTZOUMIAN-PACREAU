@@ -93,11 +93,12 @@ def clean_csv():
         country["Tax revenue (%)"] = country["Tax revenue (%)"][:-1]
         country["Total tax rate"] = country["Total tax rate"][:-1]
         country["Unemployment rate"] = country["Unemployment rate"][:-1]
+        country["Density (P/Km2)"] = country["Density (P/Km2)"].replace(",", "")
         country["Land Area (Km2)"] = country["Land Area (Km2)"].replace(",", "")
         country["Armed Forces size"] = country["Armed Forces size"].replace(",", "")
         country["Co2-Emissions"] = country["Co2-Emissions"].replace(",", "")
         country["Population"] = country["Population"].replace(",", "")
-
+        
     # Filling the missing values with the median
 
     for col in columns_kept:
@@ -127,3 +128,42 @@ def clean_csv():
     write_cleaned.writeheader()
     write_cleaned.writerows(tab)
     f_cleaned.close()
+
+
+def normalize_csv():
+    """
+    IN: /
+    OUT: /
+    Normalizes all numerical columns from cleaned-world-data.csv on a scale from 0 to 100
+    and saves the result into normalized-world-data.csv
+    """
+    f = open("cleaned-world-data.csv", mode='r', encoding="utf-8")
+    reader = csv.DictReader(f, delimiter=",")
+    columns_kept = reader.fieldnames
+    tab = list(reader)
+    f.close()
+
+    # Normalization of each column (except Country) between 0 and 100
+    for col in columns_kept:
+        if col == "Country":
+            continue
+
+        # Retrieve all numerical values of the column to find min and max
+        valeurs = [float(row[col].replace(",", "")) for row in tab]
+        val_min = min(valeurs)
+        val_max = max(valeurs)
+
+        # Apply Min-Max scaling (0 to 100) to every row
+        for row in tab:
+            if val_max != val_min:
+                val_norm = ((float(row[col].replace(",", "")) - val_min) / (val_max - val_min)) * 100
+                row[col] = str(round(val_norm, 2))
+            else:
+                row[col] = "0.0"
+
+    # Saving into a new file
+    f_norm = open("normalized-world-data.csv", mode='w', encoding="utf-8", newline="")
+    write_norm = csv.DictWriter(f_norm, columns_kept)
+    write_norm.writeheader()
+    write_norm.writerows(tab)
+    f_norm.close()
