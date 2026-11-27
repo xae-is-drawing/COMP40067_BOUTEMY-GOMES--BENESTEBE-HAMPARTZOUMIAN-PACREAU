@@ -1,4 +1,5 @@
 import csv
+from statistics import median
 
 """
 Cleaning the data
@@ -11,14 +12,14 @@ def clean_csv():
     Cleans the base CSV file, keeping only the useful columns and rows
     """
 
-    # Deleting the unnecessary columns
-
     f = open("world-data-2023.csv", mode='r', encoding="utf-8")
     tab = list(csv.DictReader(f, delimiter=","))
     f.close()
 
+    # Deleting the unnecessary columns (and renaming some)
+
     columns_kept = [
-        "Country", "Density (P/Km2)", "Agricultural Land( %)", "Land Area(Km2)", 
+        "Country", "Density (P/Km2)", "Agricultural Land (%)", "Land Area (Km2)", 
         "Armed Forces size", "Birth Rate", "Co2-Emissions", "CPI", "Fertility Rate", 
         "Forested Area (%)", "Gasoline Price", "GDP", "Gross primary education enrollment (%)", 
         "Gross tertiary education enrollment (%)", "Infant mortality", "Life expectancy",
@@ -34,7 +35,11 @@ def clean_csv():
     for i in tab:
         line = i
         line["Density (P/Km2)"] = line["Density\n(P/Km2)"]
+        line["Agricultural Land (%)"] = line["Agricultural Land( %)"]
+        line["Land Area (Km2)"] = line["Land Area(Km2)"]
         del line["Density\n(P/Km2)"]
+        del line["Agricultural Land( %)"]
+        del line["Land Area(Km2)"]
         del line["Abbreviation"]
         del line["Latitude"]
         del line["Longitude"]
@@ -68,16 +73,54 @@ def clean_csv():
 
     countries_to_delete = []
     for country in list_incomplete_countries:
-        if len(country[1]) >= 7:
+        if len(country[1]) >= 4:
             countries_to_delete.append(country[0])
 
-    index_of_countries_to_delete = []
-    for i in range(len(tab)):
-        if tab[i]["Country"] in countries_to_delete:
-            index_of_countries_to_delete.append(i)
+    tab = [row for row in tab if row["Country"] not in countries_to_delete]
 
-    for contry_index in index_of_countries_to_delete:
-        tab.pop(contry_index)
+    # Removing unnecessary characters
+
+    for country in tab:
+        country["Agricultural Land (%)"] = country["Agricultural Land (%)"][:-1]
+        country["Forested Area (%)"] = country["Forested Area (%)"][:-1]
+        country["Gasoline Price"] = country["Gasoline Price"][1:-1]
+        country["GDP"] = country["GDP"][1:-1].replace(",", "")
+        country["Gross primary education enrollment (%)"] = country["Gross primary education enrollment (%)"][:-1]
+        country["Gross tertiary education enrollment (%)"] = country["Gross tertiary education enrollment (%)"][:-1]
+        country["Minimum wage"] = country["Minimum wage"][1:-1]
+        country["Out of pocket health expenditure"] = country["Out of pocket health expenditure"][:-1]
+        country["Population: Labor force participation (%)"] = country["Population: Labor force participation (%)"][:-1]
+        country["Tax revenue (%)"] = country["Tax revenue (%)"][:-1]
+        country["Total tax rate"] = country["Total tax rate"][:-1]
+        country["Unemployment rate"] = country["Unemployment rate"][:-1]
+        country["Land Area (Km2)"] = country["Land Area (Km2)"].replace(",", "")
+        country["Armed Forces size"] = country["Armed Forces size"].replace(",", "")
+        country["Co2-Emissions"] = country["Co2-Emissions"].replace(",", "")
+        country["Population"] = country["Population"].replace(",", "")
+
+    # Filling the missing values with the median
+
+    for col in columns_kept:
+        if col == "Country": # Skip this column
+            continue
+        # Retrieve all valid values ​​to calculate the median
+        valeurs_numeriques = []
+        for row in tab:
+            val = row[col].strip()
+            if val != "":
+                try:
+                    valeurs_numeriques.append(float(val))
+                except ValueError:
+                    pass    
+        # If there are values, we calculate the median
+        if valeurs_numeriques:
+            mediane = median(valeurs_numeriques)
+            # Missing values ​​are replaced by the median
+            for row in tab:
+                if row[col].strip() == "":
+                    row[col] = str(mediane)
+
+    # Saving into a new file
 
     f_cleaned = open("cleaned-world-data.csv", mode='w', encoding="utf-8")
     write_cleaned = csv.DictWriter(f_cleaned, columns_kept)
