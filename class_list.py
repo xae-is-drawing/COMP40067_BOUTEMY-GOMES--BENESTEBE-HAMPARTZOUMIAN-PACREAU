@@ -201,3 +201,49 @@ for country in data_by_country:
 
 tags = country_classes
 # tags -> ["Developped", "Developped", "Almost developped", ...] (139 strings, aligned with train_set)
+
+
+test_set_with_tags = [
+    ("Bhutan", 125),
+    ("Bosnia and Herzegovina", 74),
+    ("Botswana", 111),
+    ("Canada", 16),
+    ("Central African Republic", 191),
+    ("China", 78),
+    ("Democratic Republic of the Congo", 171),
+    ("Denmark", 4),
+    ("Djibouti", 175),
+    ("Dominican Republic", 89),
+    ("Fiji", 111),
+    ("Gabon", 108),
+    ("The Gambia", 170),
+    ("Germany", 5),
+    ("Guinea-Bissau", 174),
+    ("Guyana", 89),
+    ("Japan", 23),
+    ("Lesotho", 167),
+    ("Liberia", 177),
+    ("Libya", 115),
+    ("Lithuania", 39),
+    ("Luxembourg", 25),
+    ("Madagascar", 183),
+    ("Malawi", 172),
+    ("Maldives", 93),
+    ("Mali", 188),
+    ("Mauritius", 73),
+    ("Namibia", 136),
+    ("Papua New Guinea", 160),
+    ("Paraguay", 99),
+    ("Peru", 79),
+    ("Qatar", 43),
+    ("Slovakia", 44),
+    ("Solomon Islands", 156),
+    ("South Africa", 106),
+    ("Spain", 28),
+    ("United Kingdom", 13),
+    ("Vanuatu", 146),
+]
+
+test_points = class_list(test_set_with_tags)
+test_country_names = test_points[0]
+test_country_classes = test_points[1]
