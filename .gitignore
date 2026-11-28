@@ -225,3 +225,5 @@ __marimo__/
 # Random stuff
 *.csv
 !world-data-2023.csv
+
+oracleJdk-27/
