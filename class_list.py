@@ -1,3 +1,6 @@
+import csv
+
+
 liste_train = [
     ("Austria", 22),
     ("Argentina", 47),
@@ -155,6 +158,46 @@ def class_list(liste):
     return liste_noms, liste_classes
 
 
+
+
 points = class_list(liste_train)
 country_names = points[0]
 country_classes = points[1]
+
+
+
+
+with open("normalized-world-data.csv", mode="r", encoding="utf-8") as f:
+    tab = list(csv.DictReader(f, delimiter=","))
+    # tab -> [
+    #     {"Country": "Afghanistan", "Density (P/Km2)": "0.23", "Agricultural Land (%)": "68.58", ...}
+
+
+data_by_country = {}
+for row in tab:
+    country = row["Country"]
+    values = []
+    for col in row:
+        if col != "Country":
+            values.append(float(row[col]))
+    data_by_country[country] = values
+# data_by_country -> {
+#     "Afghanistan": [0.23, 68.58, 2.52, ...],  # list of 24 floats
+
+
+
+
+train_set = []
+for name in country_names:
+    train_set.append(data_by_country[name])
+# train_set -> [ [0.41, 36.73, 0.32, ...],  ...] (139 lists of 24 floats)
+
+test_set = []
+for country in data_by_country:
+    if country not in country_names:
+        test_set.append(country)
+# test_set -> ["Bosnia and Herzegovina", "Botswana", "Canada", "China", ...]
+
+
+tags = country_classes
+# tags -> ["Developped", "Developped", "Almost developped", ...] (139 strings, aligned with train_set)
