@@ -21,3 +21,9 @@ for country in test_set:
     prediction = predict_country_class(data_by_country[country])
     print(f"{country}: {prediction[0]}")
     # Output example -> "Canada: Developped"
+
+
+def knn_function(k):
+    knn_model = KNeighborsClassifier(n_neighbors=k)
+    knn_model.fit(train_set, tags)
+    return knn_model
