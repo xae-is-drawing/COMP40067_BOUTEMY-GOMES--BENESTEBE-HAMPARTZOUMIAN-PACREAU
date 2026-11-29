@@ -86,14 +86,17 @@ def evaluate_k_values(k_values=range(1, 130), average="weighted"):
     results = []
     for k in k_values:
         model = knn.knn_function(k)
+        # Generate predicted class labels aligned with test_country_names
         y_pred = [
             knn.predict_country_class(model, class_list.data_by_country[country])[0]
             for country in class_list.test_country_names
         ]
+        # Compute evaluation metrics (zero_division=0 avoids warnings when a class has no predictions)
         acc = accuracy_score(y_true, y_pred)
         f1 = f1_score(y_true, y_pred, average=average, zero_division=0)
         prec = precision_score(y_true, y_pred, average=average, zero_division=0)
         rec = recall_score(y_true, y_pred, average=average, zero_division=0)
+        # Store all metrics for this k value
         results.append({
             "k": k,
             "accuracy": acc,
@@ -104,7 +107,8 @@ def evaluate_k_values(k_values=range(1, 130), average="weighted"):
         print(
             f"k={k:2d} | Acc: {acc:.2f} | F1: {f1:.2f} | "
             f"Precision: {prec:.2f} | Recall: {rec:.2f}"
-        )
+        )   
+    # Select the k value that achieves the highest F1 score
     best = max(results, key=lambda item: item["f1"])
     print(
         f"\nBest k by F1 ({average}): k={best['k']} "
