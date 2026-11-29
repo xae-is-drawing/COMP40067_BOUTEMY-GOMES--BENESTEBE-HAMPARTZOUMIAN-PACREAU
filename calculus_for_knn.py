@@ -75,8 +75,43 @@ def plot_roc_curve_for_knn(save_path="roc_curve.png"):
     plt.show()
 
 
-accuracy_for_knn()
-compute_f1_score_for_knn()
-compute_precision_score_for_knn()
-compute_recall_score_for_knn()
-plot_roc_curve_for_knn()
+#accuracy_for_knn()
+#compute_f1_score_for_knn()
+#compute_precision_score_for_knn()
+#compute_recall_score_for_knn()
+#plot_roc_curve_for_knn()
+
+def evaluate_k_values(k_values=range(1, 130), average="weighted"):
+    y_true = class_list.test_country_classes
+    results = []
+    for k in k_values:
+        model = knn.knn_function(k)
+        y_pred = [
+            knn.predict_country_class(model, class_list.data_by_country[country])[0]
+            for country in class_list.test_country_names
+        ]
+        acc = accuracy_score(y_true, y_pred)
+        f1 = f1_score(y_true, y_pred, average=average, zero_division=0)
+        prec = precision_score(y_true, y_pred, average=average, zero_division=0)
+        rec = recall_score(y_true, y_pred, average=average, zero_division=0)
+        results.append({
+            "k": k,
+            "accuracy": acc,
+            "f1": f1,
+            "precision": prec,
+            "recall": rec,
+        })
+        print(
+            f"k={k:2d} | Acc: {acc:.2f} | F1: {f1:.2f} | "
+            f"Precision: {prec:.2f} | Recall: {rec:.2f}"
+        )
+    best = max(results, key=lambda item: item["f1"])
+    print(
+        f"\nBest k by F1 ({average}): k={best['k']} "
+        f"(Acc={best['accuracy']:.2f}, F1={best['f1']:.2f}, "
+        f"Precision={best['precision']:.2f}, Recall={best['recall']:.2f})"
+    )
+    return results
+
+
+evaluate_k_values(range(1, 130))
