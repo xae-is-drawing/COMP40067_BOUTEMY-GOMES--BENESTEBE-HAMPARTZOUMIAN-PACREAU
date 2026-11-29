@@ -22,38 +22,17 @@ def compute_f1_score_for_knn(average="weighted", show_per_class=False):
     y_true, y_pred = prediction_for_knn()
     score = f1_score(y_true, y_pred, average=average, zero_division=0)
     print(f"F1 Score ({average}): {score:.2f}")
-
-    if show_per_class:
-        labels = ["Developped", "Almost developped", "Barely developped", "Poor"]
-        per_class = f1_score(y_true, y_pred, average=None, labels=labels, zero_division=0)
-        for label, class_score in zip(labels, per_class):
-            print(f"  {label}: {class_score:.2f}")
-
     return score
 def compute_precision_score_for_knn(average="weighted", show_per_class=False):
     y_true, y_pred = prediction_for_knn()
     score = precision_score(y_true, y_pred, average=average, zero_division=0)
     print(f"Precision Score ({average}): {score:.2f}")
-
-    if show_per_class:
-        labels = ["Developped", "Almost developped", "Barely developped", "Poor"]
-        per_class = precision_score(y_true, y_pred, average=None, labels=labels, zero_division=0)
-        for label, class_score in zip(labels, per_class):
-            print(f"  {label}: {class_score:.2f}")
-
     return score
 
 def compute_recall_score_for_knn(average="weighted", show_per_class=False):
     y_true, y_pred = prediction_for_knn()
     score = recall_score(y_true, y_pred, average=average, zero_division=0)
     print(f"Recall Score ({average}): {score:.2f}")
-
-    if show_per_class:
-        labels = ["Developped", "Almost developped", "Barely developped", "Poor"]
-        per_class = recall_score(y_true, y_pred, average=None, labels=labels, zero_division=0)
-        for label, class_score in zip(labels, per_class):
-            print(f"  {label}: {class_score:.2f}")
-
     return score
     
 def plot_roc_curve_for_knn(save_path="roc_curve.png"):
