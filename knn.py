@@ -4,7 +4,7 @@ from class_list import *
 # country_classes -> ["Developped", "Developped", "Almost developped", ...] (139 strings)
 
 
-def knn_function(k=3):
+def knn_function(k=14):
     knn_model = KNeighborsClassifier(n_neighbors=k)
     knn_model.fit(train_set, tags)
     return knn_model
