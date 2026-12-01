@@ -7,41 +7,83 @@ import svm
 
 CLASSES = ["Developped", "Almost developped", "Barely developped", "Poor"]
 
+
 def _x_test():
+    """
+    IN: /
+    OUT: list of list of float (feature vectors for the test countries)
+    Retrieves the normalized data points for all countries in the test set.
+    """
     return [class_list.data_by_country[country] for country in class_list.test_country_names]
 
+
 def prediction_for_svm(model=None):
+    """
+    IN: model (SVC or None)
+    OUT: tuple (y_true: list of str, y_pred: list of str)
+    Generates true and predicted class labels on the test set using the given SVM model.
+    """
     if model is None:
         model = svm.svm_function()
     y_true = class_list.test_country_classes
     y_pred = [svm.predict_country_class_svm(model, point)[0] for point in _x_test()]
     return y_true, y_pred
 
+
 def accuracy_for_svm(model=None):
+    """
+    IN: model (SVC or None)
+    OUT: score (float)
+    Computes and prints the accuracy score of the SVM model on the test set.
+    """
     y_true, y_pred = prediction_for_svm(model)
     score = accuracy_score(y_true, y_pred)
     print(f"Accuracy: {score:.2f}")
     return score
 
+
 def compute_f1_score_for_svm(model=None, average="weighted"):
+    """
+    IN: model (SVC or None), average (str)
+    OUT: score (float)
+    Computes and prints the F1 score of the SVM model on the test set.
+    """
     y_true, y_pred = prediction_for_svm(model)
     score = f1_score(y_true, y_pred, average=average, zero_division=0)
     print(f"F1 Score ({average}): {score:.2f}")
     return score
 
+
 def compute_precision_score_for_svm(model=None, average="weighted"):
+    """
+    IN: model (SVC or None), average (str)
+    OUT: score (float)
+    Computes and prints the precision score of the SVM model on the test set.
+    """
     y_true, y_pred = prediction_for_svm(model)
     score = precision_score(y_true, y_pred, average=average, zero_division=0)
     print(f"Precision Score ({average}): {score:.2f}")
     return score
 
+
 def compute_recall_score_for_svm(model=None, average="weighted"):
+    """
+    IN: model (SVC or None), average (str)
+    OUT: score (float)
+    Computes and prints the recall score of the SVM model on the test set.
+    """
     y_true, y_pred = prediction_for_svm(model)
     score = recall_score(y_true, y_pred, average=average, zero_division=0)
     print(f"Recall Score ({average}): {score:.2f}")
     return score
 
+
 def plot_roc_curve_for_svm(model=None, save_path="roc_curve_svm.png", show=True):
+    """
+    IN: model (SVC or None), save_path (str), show (bool)
+    OUT: /
+    Computes One-vs-Rest ROC AUC scores and saves/displays the multi-class ROC curve plot.
+    """
     if model is None:
         model = svm.svm_function()
     y_true = class_list.test_country_classes
@@ -80,7 +122,13 @@ def plot_roc_curve_for_svm(model=None, save_path="roc_curve_svm.png", show=True)
         plt.show()
     plt.close(fig)
 
+
 def evaluate_C_values(C_values=np.logspace(-3, 3, 25), average="weighted"):
+    """
+    IN: C_values (iterable of float), average (str)
+    OUT: tuple (results: list of dict, best: dict)
+    Evaluates SVM models across a range of C values and returns all metrics along with the best configuration by F1 score.
+    """
     y_true = class_list.test_country_classes
     results = []
     for c in C_values:
@@ -109,6 +157,7 @@ def evaluate_C_values(C_values=np.logspace(-3, 3, 25), average="weighted"):
         f"Precision={best['precision']:.2f}, Recall={best['recall']:.2f})"
     )
     return results, best
+
 
 results, best = evaluate_C_values()
 best_model = svm.svm_function(best['C'])

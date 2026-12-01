@@ -1,11 +1,17 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from sklearn.metrics import accuracy_score, f1_score,precision_score,recall_score,auc,roc_auc_score,roc_curve
+from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score, auc, roc_auc_score, roc_curve
 from sklearn.preprocessing import label_binarize
 import class_list
 import knn
 
+
 def prediction_for_knn():
+    """
+    IN: /
+    OUT: tuple (y_true: list of str, y_pred: list of str)
+    Generates true and predicted class labels on the test set using the KNN model.
+    """
     y_true = class_list.test_country_classes
     y_pred = [
         knn.predict_country_class(class_list.data_by_country[country])[0]
@@ -13,29 +19,60 @@ def prediction_for_knn():
     ]
     return y_true, y_pred
 
+
 def accuracy_for_knn():
+    """
+    IN: /
+    OUT: /
+    Computes and prints the accuracy score of the KNN model on the test set.
+    """
     y_true, y_pred = prediction_for_knn()
     score = accuracy_score(y_true, y_pred)
     print(f"Accuracy: {score:.2f}")
 
+
 def compute_f1_score_for_knn(average="weighted", show_per_class=False):
+    """
+    IN: average (str), show_per_class (bool)
+    OUT: score (float)
+    Computes and prints the F1 score of the KNN model on the test set.
+    """
     y_true, y_pred = prediction_for_knn()
     score = f1_score(y_true, y_pred, average=average, zero_division=0)
     print(f"F1 Score ({average}): {score:.2f}")
     return score
+
+
 def compute_precision_score_for_knn(average="weighted", show_per_class=False):
+    """
+    IN: average (str), show_per_class (bool)
+    OUT: score (float)
+    Computes and prints the precision score of the KNN model on the test set.
+    """
     y_true, y_pred = prediction_for_knn()
     score = precision_score(y_true, y_pred, average=average, zero_division=0)
     print(f"Precision Score ({average}): {score:.2f}")
     return score
 
+
 def compute_recall_score_for_knn(average="weighted", show_per_class=False):
+    """
+    IN: average (str), show_per_class (bool)
+    OUT: score (float)
+    Computes and prints the recall score of the KNN model on the test set.
+    """
     y_true, y_pred = prediction_for_knn()
     score = recall_score(y_true, y_pred, average=average, zero_division=0)
     print(f"Recall Score ({average}): {score:.2f}")
     return score
-    
+
+
 def plot_roc_curve_for_knn(save_path="roc_curve.png"):
+    """
+    IN: save_path (str)
+    OUT: /
+    Computes One-vs-Rest ROC AUC scores for KNN and saves/displays the multi-class ROC curve plot.
+    """
     classes = ["Developped", "Almost developped", "Barely developped", "Poor"]
     y_true = class_list.test_country_classes
     X_test = np.array([
@@ -82,6 +119,11 @@ def plot_roc_curve_for_knn(save_path="roc_curve.png"):
 #plot_roc_curve_for_knn()
 
 def evaluate_k_values(k_values=range(1, 130), average="weighted"):
+    """
+    IN: k_values (iterable of int), average (str)
+    OUT: results (list of dict)
+    Evaluates KNN models across a range of k values and prints the best k configuration by F1 score.
+    """
     y_true = class_list.test_country_classes
     results = []
     for k in k_values:
