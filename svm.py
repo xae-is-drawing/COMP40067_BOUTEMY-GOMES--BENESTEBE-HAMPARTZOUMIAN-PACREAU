@@ -21,9 +21,10 @@ def predict_country_class_svm(point, C=None):
 def predict_country_class_svm_model(model, point):
     return model.predict([point])
 
+model=svm_function(1)
 
 for country in test_set:
-    prediction=predict_country_class_svm(data_by_country[country])
+    prediction=predict_country_class_svm(model, data_by_country[country])
     print(country, ":", prediction[0])
 
 
