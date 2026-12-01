@@ -16,7 +16,8 @@ def predict_country_class(model, point):
 
 model = tree_function(max_depth=3)
 
+"""
 # Test program
 for country in test_set:
     prediction = predict_country_class(model, data_by_country[country])
-    print(f"{country}: {prediction[0]}")
+    print(f"{country}: {prediction[0]}")"""

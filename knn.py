@@ -17,7 +17,9 @@ def predict_country_class(model, point):
 
 
 model = knn_function(k=14)
+
+"""
 # Test program
 for country in test_set:
     prediction = predict_country_class(model, data_by_country[country])
-    print(f"{country}: {prediction[0]}")
+    print(f"{country}: {prediction[0]}")"""

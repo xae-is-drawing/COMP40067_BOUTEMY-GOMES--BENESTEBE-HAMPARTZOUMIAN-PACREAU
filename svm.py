@@ -22,8 +22,11 @@ def predict_country_class_svm(model, point):
 
 model=svm_function(1.0)
 
+
+"""
 for country in test_set:
     prediction=predict_country_class_svm(model, data_by_country[country])
     print(country, ":", prediction[0])
 
+"""
 
