@@ -14,7 +14,7 @@ def prediction_for_svm(model=None):
     if model is None:
         model = svm.svm_function()
     y_true = class_list.test_country_classes
-    y_pred = [svm.predict_country_class_svm_model(model, point)[0] for point in _x_test()]
+    y_pred = [svm.predict_country_class_svm(model, point)[0] for point in _x_test()]
     return y_true, y_pred
 
 def accuracy_for_svm(model=None):
@@ -85,7 +85,7 @@ def evaluate_C_values(C_values=np.logspace(-3, 3, 25), average="weighted"):
     results = []
     for c in C_values:
         model = svm.svm_function(c)
-        y_pred = [svm.predict_country_class_svm_model(model, point)[0] for point in _x_test()]
+        y_pred = [svm.predict_country_class_svm(model, point)[0] for point in _x_test()]
         acc = accuracy_score(y_true, y_pred)
         f1 = f1_score(y_true, y_pred, average=average, zero_division=0)
         prec = precision_score(y_true, y_pred, average=average, zero_division=0)
