@@ -15,13 +15,10 @@ def svm_function(c=None):
         return svm_model
 
 
-def predict_country_class_svm(point, C=None):
-    return svm_function(C).predict([point])
-
-def predict_country_class_svm_model(model, point):
+def predict_country_class_svm(model, point):
     return model.predict([point])
 
-model=svm_function(1)
+model=svm_function(1.0)
 
 for country in test_set:
     prediction=predict_country_class_svm(model, data_by_country[country])
