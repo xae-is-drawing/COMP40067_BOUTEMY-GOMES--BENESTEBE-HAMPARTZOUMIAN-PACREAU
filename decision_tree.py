@@ -2,7 +2,7 @@ from sklearn.tree import DecisionTreeClassifier
 from class_list import *
 
 
-def tree_function(max_depth=2):
+def tree_function(max_depth=3):
     tree_model = DecisionTreeClassifier(max_depth=max_depth, random_state=64)
     tree_model.fit(train_set, tags)
     return tree_model
