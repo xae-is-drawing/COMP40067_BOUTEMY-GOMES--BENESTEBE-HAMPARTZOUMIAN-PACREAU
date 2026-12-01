@@ -5,6 +5,7 @@ from class_list import *
 
 #C is a regularization term balancing margin maximization and misclassification penalties. A higher C value forces stricter penalty for misclassifications.
 def svm_function(c=None):
+    """Creates and trains an SVM model with the specified regularization parameter C."""
     if c==None:
         svm_model = svm.SVC()
         svm_model.fit(train_set, tags)
@@ -16,6 +17,7 @@ def svm_function(c=None):
 
 
 def predict_country_class_svm(model, point):
+    """Predicts the class of a country given its feature vector using the provided SVM model."""
     return model.predict([point])
 
 model=svm_function(1.0)

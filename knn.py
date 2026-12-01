@@ -5,12 +5,14 @@ from class_list import *
 
 
 def knn_function(k=14):
+    """Creates and trains a KNN model with the specified number of neighbors (k)."""
     knn_model = KNeighborsClassifier(n_neighbors=k)
     knn_model.fit(train_set, tags)
     return knn_model
 
 
 def predict_country_class(model, point):
+    """Predicts the class of a country given its feature vector using the provided KNN model."""
     return model.predict([point])
 
 
