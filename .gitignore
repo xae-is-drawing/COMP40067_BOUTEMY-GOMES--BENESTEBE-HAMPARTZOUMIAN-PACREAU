@@ -223,8 +223,6 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Random stuff
-*.csv
-!world-data-2023.csv
 *.png
 
 oracleJdk-27/
