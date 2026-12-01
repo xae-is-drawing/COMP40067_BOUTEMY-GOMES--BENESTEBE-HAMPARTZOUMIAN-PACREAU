@@ -5,20 +5,12 @@ from class_list import *
 
 
 def knn_function(k=14):
-    """Train and return a k-nearest-neighbors classifier using the training data."""
     knn_model = KNeighborsClassifier(n_neighbors=k)
     knn_model.fit(train_set, tags)
     return knn_model
 
 
-def predict_country_class(point,k):
-    """Train a classifier with k neighbors and predict the class for a data point."""
-    # point -> [0.02, 8.11, 38.48, ...] (list of 24 floats)
-    return knn_function(k).predict([point])
-
-
 def predict_country_class(model, point):
-    """Predict the class for a data point using an already-trained classifier."""
     return model.predict([point])
 
 
