@@ -12,7 +12,7 @@ def predict_country_class(model, point):
     return model.predict([point])
 
 
-model = tree_function(3)
+model = tree_function(max_depth=3)
 
 # Test program
 for country in test_set:
