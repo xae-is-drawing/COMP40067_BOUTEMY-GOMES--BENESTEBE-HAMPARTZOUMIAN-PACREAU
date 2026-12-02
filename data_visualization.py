@@ -12,17 +12,12 @@ print(df)
 
 
 
-plt.figure(figsize=(12, 9))
+plt.figure(figsize=(12, 9)) #stops the visualizations and labels from overlapping into each other and becoming undreadable
 sns.heatmap(df.corr())
 plt.title('Correlation matrix') 
-plt.tight_layout()
-plt.savefig('fig_correlation.png', dpi=150); plt.show()
+plt.tight_layout #enables the labels to be fully readable
+plt.show()
 
-
-plt.figure(figsize=(12, 4))
-sns.boxplot(data=df[['Life expectancy', 'Infant mortality', 'Unemployment rate', 'Fertility Rate']])
-plt.savefig('fig_boxplots.png', dpi=150); plt.show()
-
-# Visualisation 4: relationship scatter
-sns.scatterplot(data=df, x=np.log10(df['GDP'] / df['Population']), y='Life expectancy')
-plt.xlabel('log10 GDP per capita'); plt.savefig('fig_gdp_life.png', dpi=150); plt.show()
+sns.scatterplot(data=df, x=(df['GDP'] / df['Population']), y='Life expectancy')
+plt.xlabel('GDP per capita')
+plt.show()
