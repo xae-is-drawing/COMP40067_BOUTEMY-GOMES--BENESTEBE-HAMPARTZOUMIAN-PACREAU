@@ -1,5 +1,6 @@
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
 
+import csv
 import random
 import class_list
 import knn
@@ -79,25 +80,95 @@ def evaluate_models():
         print(f"  F1-Score  : {f1:.2f}")
 
 
+
+def test_all_countries_and_analyze():
+    """Tests all countries with a chosen model, exports CSVs only for Developped and Poor, and displays top/bottom 3 features."""
+    model_name, model = choose_model()
+    # Clean model prefix for filenames: "KNN (k=14)" -> "knn", "Decision Tree (...)" -> "decision_tree"
+    model_prefix = model_name.split("(")[0].strip().lower().replace(" ", "_")
+
+    # Read normalized-world-data.csv to keep column names and rows aligned
+    with open("normalized-world-data.csv", mode="r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        fieldnames = reader.fieldnames
+        feature_cols = [col for col in fieldnames if col != "Country"]
+        rows = list(reader)
+
+    # Group rows by predicted class (only keeping Developped and Poor)
+    grouped_rows = {
+        "Developped": [],
+        "Poor": []
+    }
+
+    for row in rows:
+        country = row["Country"]
+        features = class_list.data_by_country[country]
+        pred = model.predict([features])[0]
+        if pred in grouped_rows:
+            grouped_rows[pred].append(row)
+
+
+    # Create CSV only for Developped and Poor (e.g., knn_developped.csv, knn_poor.csv)
+    print(f"\n--- Generating CSV files for {model_name} ---")
+    for class_label, class_rows in grouped_rows.items():
+        class_slug = class_label.lower().replace(" ", "_")
+        filename = f"{model_prefix}_{class_slug}.csv"
+        with open(filename, mode="w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(class_rows)
+        print(f"Created {filename} ({len(class_rows)} countries)")
+    # Helper to compute and print top 3 highest and lowest column averages
+    def print_feature_extremes(target_class, label_fr):
+        class_rows = grouped_rows[target_class]
+        if not class_rows:
+            print(f"\nNo countries predicted as '{target_class}'.")
+            return
+        averages = {}
+        for col in feature_cols:
+            vals = [float(r[col]) for r in class_rows]
+            averages[col] = sum(vals) / len(vals)
+
+        sorted_features = sorted(averages.items(), key=lambda x: x[1], reverse=True)
+        top_3 = sorted_features[:3]
+        bottom_3 = sorted_features[-3:]
+        print(f"\n=== {label_fr} ({target_class} - {len(class_rows)} countries) ===")
+        print("Top 3 highest average features:")
+        for feat, avg in top_3:
+            print(f"  + {feat}: {avg:.2f}")
+
+        print("Top 3 lowest average features:")
+        for feat, avg in reversed(bottom_3):
+            print(f"  - {feat}: {avg:.2f}")
+
+
+    print_feature_extremes("Developped", "Rich Countries")
+    print_feature_extremes("Poor", "Poor Countries")
+
+
 def main():
     while True:
         print("\n================ MENU ================")
         print("1. Test a country with a model")
         print("2. Compute accuracy and metrics for all models")
-        print("3. Quit")
+        print("3. Analysis on all countries")
+        print("4. Quit")
         choice = input("Choice: ").strip()
-
         if choice == "1":
             test_single_country()
         elif choice == "2":
             evaluate_models()
         elif choice == "3":
+            test_all_countries_and_analyze()
+        elif choice == "4":
             print(random.choice([
                 "Goodbye!", "Au revoir!", "Adios!", "Sayonara!", "Ciao!",
                 "Auf Wiedersehen!", "Adeus!", "Búcsú!", "Selamat tinggal!",
                 "Zàijiàn!", "Annyeonghi gaseyo!", "Iilaa Alliqa!"
             ]))
             break
+
+
         else:
             print("Invalid option.")
 
