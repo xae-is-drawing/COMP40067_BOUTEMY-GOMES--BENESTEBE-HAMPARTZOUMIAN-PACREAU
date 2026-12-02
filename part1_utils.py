@@ -93,6 +93,8 @@ def clean_csv():
         country["Tax revenue (%)"] = country["Tax revenue (%)"][:-1]
         country["Total tax rate"] = country["Total tax rate"][:-1]
         country["Unemployment rate"] = country["Unemployment rate"][:-1]
+        country["CPI"] = country["CPI"].replace(",", "")
+        country["CPI"] = country["CPI"].replace(",", "")
         country["Density (P/Km2)"] = country["Density (P/Km2)"].replace(",", "")
         country["Land Area (Km2)"] = country["Land Area (Km2)"].replace(",", "")
         country["Armed Forces size"] = country["Armed Forces size"].replace(",", "")
