@@ -18,19 +18,25 @@ def choose_model():
 
     if choice == "1":
         k = input("Value of k (default = 14): ").strip()
-        k = int(k) if k.isdigit() else 14
+        if k.isdigit() and int(k) > 0:
+            k = int(k)
+        else:
+            k = 14
         return f"KNN (k={k})", knn.knn_function(k)
 
     elif choice == "2":
         depth = input("Value of max_depth (default = 3): ").strip()
-        depth = int(depth) if depth.isdigit() else 3
+        if depth.isdigit() and int(depth) > 0:
+            depth = int(depth)
+        else:
+            depth = 3
         return f"Decision Tree (max_depth={depth})", decision_tree.tree_function(depth)
 
     elif choice == "3":
         c = input("Value of C (default = 0.79): ").strip()
-        try:
-            c = float(c) if c else 0.79
-        except ValueError:
+        if c.replace(".", "", 1).isdigit() and float(c) > 0:
+            c = float(c)
+        else:
             c = 0.79
         return f"SVM (C={c})", svm.svm_function(c)
 
