@@ -123,17 +123,22 @@ def plot_roc_curve_for_svm(model=None, save_path="roc_curve_svm.png", show=True)
     plt.close(fig)
 
 
-def evaluate_C_values(C_values=np.logspace(-3, 3, 25), average="weighted"):
+def evaluate_C_values(C_values=np.linspace(0.7, 1.2, 201), average="weighted"):
     """
     IN: C_values (iterable of float), average (str)
     OUT: tuple (results: list of dict, best: dict)
     Evaluates SVM models across a range of C values and returns all metrics along with the best configuration by F1 score.
     """
+    # Ground-truth development labels for the test countries
     y_true = class_list.test_country_classes
     results = []
+
     for c in C_values:
+        # Train an SVM model with regularization parameter C
         model = svm.svm_function(c)
+        # Predict the class for each test feature vector
         y_pred = [svm.predict_country_class_svm(model, point)[0] for point in _x_test()]
+        # Compute evaluation metrics (zero_division=0 avoids warnings if a class has no predictions)
         acc = accuracy_score(y_true, y_pred)
         f1 = f1_score(y_true, y_pred, average=average, zero_division=0)
         prec = precision_score(y_true, y_pred, average=average, zero_division=0)

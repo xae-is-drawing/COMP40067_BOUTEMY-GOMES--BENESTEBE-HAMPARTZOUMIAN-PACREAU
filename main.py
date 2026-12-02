@@ -26,11 +26,11 @@ def choose_model():
         return f"Decision Tree (max_depth={depth})", decision_tree.tree_function(depth)
 
     elif choice == "3":
-        c = input("Value of C (default = 1.0): ").strip()
+        c = input("Value of C (default = 0.79): ").strip()
         try:
-            c = float(c) if c else 1.0
+            c = float(c) if c else 0.79
         except ValueError:
-            c = 1.0
+            c = 0.79
         return f"SVM (C={c})", svm.svm_function(c)
 
     else:
@@ -61,7 +61,7 @@ def evaluate_models():
     models = {
         "KNN (k=14)": knn.knn_function(14),
         "Decision Tree (max_depth=3)": decision_tree.tree_function(3),
-        "SVM (C=1.0)": svm.svm_function(1.0),
+        "SVM (C=0.79)": svm.svm_function(0.79),
     }
 
     print("\n--- Model Performance on Test Set ---")

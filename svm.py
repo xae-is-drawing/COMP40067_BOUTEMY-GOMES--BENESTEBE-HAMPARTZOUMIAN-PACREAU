@@ -20,7 +20,7 @@ def predict_country_class_svm(model, point):
     """Predicts the class of a country given its feature vector using the provided SVM model."""
     return model.predict([point])
 
-model=svm_function(1.0)
+model=svm_function(0.79)
 
 
 """
