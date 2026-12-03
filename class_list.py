@@ -244,7 +244,7 @@ for country in data_by_country:
 
 
 tags = country_classes
-# tags -> ["Developped", "Developped", "Almost developped", ...] (139 strings, aligned with train_set)
+# tags -> ["Developed", "Developed", "Almost Developed", ...] (139 strings, aligned with train_set)
 
 
 
