@@ -13,7 +13,7 @@ print(df)
 
 
 plt.figure(figsize=(12, 9)) #stops the visualizations and labels from overlapping into each other and becoming undreadable
-sns.heatmap(df.corr())
+sns.heatmap(df.corr(), cmap="coolwarm")
 plt.title('Correlation matrix') 
 plt.tight_layout #enables the labels to be fully readable
 plt.show()
