@@ -22,4 +22,5 @@ print(df.dtypes)
 
 df=df.drop(labels="Country", axis=1) 
 
-print(df.describe().T[['mean', '50%', 'std', 'min', 'max']])
+print(df.describe().T[['mean', '50%', 'std']])
+print(df.describe().T[['min', 'max']])
