@@ -5,7 +5,7 @@ from sklearn.preprocessing import label_binarize
 import class_list
 import decision_tree
 
-CLASSES = ["Developped", "Almost developped", "Barely developped", "Poor"]
+CLASSES = ["Developed", "Almost Developed", "Barely Developed", "Poor"]
 
 
 def _x_test():

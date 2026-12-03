@@ -189,11 +189,11 @@ def class_list(liste):
         liste_noms.append(liste[i][0])
         idh = liste[i][1]
         if idh <= 48:
-            liste_classes.append("Developped")
+            liste_classes.append("Developed")
         elif idh <= 96:
-            liste_classes.append("Almost developped")
+            liste_classes.append("Almost Developed")
         elif idh <= 144:
-            liste_classes.append("Barely developped")
+            liste_classes.append("Barely Developed")
         else:
             liste_classes.append("Poor")
 

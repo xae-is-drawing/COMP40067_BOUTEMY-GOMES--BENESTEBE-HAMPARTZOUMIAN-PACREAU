@@ -88,7 +88,7 @@ def evaluate_models():
 
 
 def test_all_countries_and_analyze():
-    """Tests all countries with a chosen model, exports CSVs only for Developped and Poor, and displays top/bottom 3 features."""
+    """Tests all countries with a chosen model, exports CSVs only for Developed and Poor, and displays top/bottom 3 features."""
     model_name, model = choose_model()
     # Clean model prefix for filenames: "KNN (k=14)" -> "knn", "Decision Tree (...)" -> "decision_tree"
     model_prefix = model_name.split("(")[0].strip().lower().replace(" ", "_")
@@ -100,9 +100,9 @@ def test_all_countries_and_analyze():
         feature_cols = [col for col in fieldnames if col != "Country"]
         rows = list(reader)
 
-    # Group rows by predicted class (only keeping Developped and Poor)
+    # Group rows by predicted class (only keeping Developed and Poor)
     grouped_rows = {
-        "Developped": [],
+        "Developed": [],
         "Poor": []
     }
 
@@ -114,7 +114,7 @@ def test_all_countries_and_analyze():
             grouped_rows[pred].append(row)
 
 
-    # Create CSV only for Developped and Poor (e.g., knn_developped.csv, knn_poor.csv)
+    # Create CSV only for Developed and Poor (e.g., knn_developed.csv, knn_poor.csv)
     print(f"\n--- Generating CSV files for {model_name} ---")
     for class_label, class_rows in grouped_rows.items():
         class_slug = class_label.lower().replace(" ", "_")
@@ -124,7 +124,7 @@ def test_all_countries_and_analyze():
             writer.writeheader()
             writer.writerows(class_rows)
         print(f"Created {filename} ({len(class_rows)} countries)")
-    # Helper to compute and print top 3 highest and lowest column averages
+    # Helper to compute and print top 3 highest and lowest column averages (we define this function inside test_all_countries_and_analyze to access grouped_rows and feature_cols)
     def print_feature_extremes(target_class, label_fr):
         class_rows = grouped_rows[target_class]
         if not class_rows:
@@ -148,7 +148,7 @@ def test_all_countries_and_analyze():
             print(f"  - {feat}: {avg:.2f}")
 
 
-    print_feature_extremes("Developped", "Rich Countries")
+    print_feature_extremes("Developed", "Developed Countries")
     print_feature_extremes("Poor", "Poor Countries")
 
 

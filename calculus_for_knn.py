@@ -73,7 +73,7 @@ def plot_roc_curve_for_knn(save_path="roc_curve.png"):
     OUT: /
     Computes One-vs-Rest ROC AUC scores for KNN and saves/displays the multi-class ROC curve plot.
     """
-    classes = ["Developped", "Almost developped", "Barely developped", "Poor"]
+    classes = ["Developed", "Almost Developed", "Barely Developed", "Poor"]
     y_true = class_list.test_country_classes
     X_test = np.array([
         class_list.data_by_country[country]

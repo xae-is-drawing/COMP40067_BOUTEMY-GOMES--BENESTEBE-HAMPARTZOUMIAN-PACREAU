@@ -1,7 +1,7 @@
 from sklearn.neighbors import KNeighborsClassifier
 from class_list import *
 # country_names -> ["Austria", "Argentina", "Antigua and Barbuda", ...] (139 strings)
-# country_classes -> ["Developped", "Developped", "Almost developped", ...] (139 strings)
+# country_classes -> ["Developed", "Developed", "Almost Developed", ...] (139 strings)
 
 
 def knn_function(k=14):
@@ -19,7 +19,7 @@ def predict_country_class(model, point):
 model = knn_function(k=14)
 
 """
-# Test program
+Test program
 for country in test_set:
     prediction = predict_country_class(model, data_by_country[country])
     print(f"{country}: {prediction[0]}")"""
