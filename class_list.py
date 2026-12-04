@@ -211,7 +211,7 @@ country_classes = points[1]
 
 
 
-with open("normalized-world-data.csv", mode="r", encoding="utf-8") as f:
+with open("data/normalized-world-data.csv", mode="r", encoding="utf-8") as f:
     tab = list(csv.DictReader(f, delimiter=","))
     # tab -> [
     #     {"Country": "Afghanistan", "Density (P/Km2)": "0.23", "Agricultural Land (%)": "68.58", ...}

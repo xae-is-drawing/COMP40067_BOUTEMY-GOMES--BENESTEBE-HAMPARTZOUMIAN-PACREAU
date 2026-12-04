@@ -1,6 +1,11 @@
 import csv
 from statistics import median
 
+original_csv = "data/world-data-2023.csv"
+cleaned_csv = "data/cleaned-world-data.csv"
+cleared_csv = "data/cleared-world-data.csv"
+normalized_csv = "data/normalized-world-data.csv"
+
 """
 Cleaning the data
 """
@@ -12,7 +17,7 @@ def clean_csv():
     Cleans the base CSV file, keeping only the useful columns and rows
     """
 
-    f = open("world-data-2023.csv", mode='r', encoding="utf-8")
+    f = open(original_csv, mode='r', encoding="utf-8")
     tab = list(csv.DictReader(f, delimiter=","))
     f.close()
 
@@ -27,7 +32,7 @@ def clean_csv():
         "Physicians per thousand", "Population", "Population: Labor force participation (%)", 
         "Tax revenue (%)", "Total tax rate", "Unemployment rate"
     ]
-    f_cleaned = open("cleaned-world-data.csv", mode='w', encoding="utf-8")
+    f_cleaned = open(cleaned_csv, mode='w', encoding="utf-8")
     write_cleaned = csv.DictWriter(f_cleaned, columns_kept)
     write_cleaned.writeheader()
 
@@ -57,7 +62,7 @@ def clean_csv():
 
     # Deleting the countries with too little information (missing 7 or more columns)
 
-    f = open("cleaned-world-data.csv", mode='r', encoding="utf-8")
+    f = open(cleaned_csv, mode='r', encoding="utf-8")
     tab = list(csv.DictReader(f, delimiter=","))
     f.close()
 
@@ -124,7 +129,7 @@ def clean_csv():
 
     # Saving into a new file
 
-    f_cleaned = open("cleaned-world-data.csv", mode='w', encoding="utf-8")
+    f_cleaned = open(cleaned_csv, mode='w', encoding="utf-8")
     write_cleaned = csv.DictWriter(f_cleaned, columns_kept)
     write_cleaned.writeheader()
     write_cleaned.writerows(tab)
@@ -140,7 +145,7 @@ def clear_csv():
     Cleans the base CSV file
     """
 
-    f = open("world-data-2023.csv", mode='r', encoding="utf-8")
+    f = open(original_csv, mode='r', encoding="utf-8")
     tab = list(csv.DictReader(f, delimiter=","))
     f.close()
 
@@ -155,7 +160,7 @@ def clear_csv():
         "Physicians per thousand", "Population", "Population: Labor force participation (%)", 
         "Tax revenue (%)", "Total tax rate", "Unemployment rate", "Urban_population"
     ]
-    f_clear = open("cleared-world-data.csv", mode='w', encoding="utf-8")
+    f_clear = open(cleared_csv, mode='w', encoding="utf-8")
     write_clear = csv.DictWriter(f_clear, columns_kept)
     write_clear.writeheader()
 
@@ -183,7 +188,7 @@ def clear_csv():
 
     # Deleting the countries with too little information (missing 7 or more columns)
 
-    f = open("cleared-world-data.csv", mode='r', encoding="utf-8")
+    f = open(cleared_csv, mode='r', encoding="utf-8")
     tab = list(csv.DictReader(f, delimiter=","))
     f.close()
 
@@ -252,7 +257,7 @@ def clear_csv():
 
     # Saving into a new file
 
-    f_clear = open("cleared-world-data.csv", mode='w', encoding="utf-8")
+    f_clear = open(cleared_csv, mode='w', encoding="utf-8")
     write_clear = csv.DictWriter(f_clear, columns_kept)
     write_clear.writeheader()
     write_clear.writerows(tab)
@@ -260,14 +265,14 @@ def clear_csv():
 
 
 
-def normalize_csv():
+def normalize_csv(file_to_normalize, output_file):
     """
-    IN: /
+    IN: file_to_normalize: the file to normalize, output_file: the file where the normilized output should go
     OUT: /
     Normalizes all numerical columns from cleaned-world-data.csv on a scale from 0 to 100
     and saves the result into normalized-world-data.csv
     """
-    f = open("cleaned-world-data.csv", mode='r', encoding="utf-8")
+    f = open(file_to_normalize, mode='r', encoding="utf-8")
     reader = csv.DictReader(f, delimiter=",")
     columns_kept = reader.fieldnames
     tab = list(reader)
@@ -292,8 +297,14 @@ def normalize_csv():
                 row[col] = "0.0"
 
     # Saving into a new file
-    f_norm = open("normalized-world-data.csv", mode='w', encoding="utf-8", newline="")
+    f_norm = open(output_file, mode='w', encoding="utf-8", newline="")
     write_norm = csv.DictWriter(f_norm, columns_kept)
     write_norm.writeheader()
     write_norm.writerows(tab)
     f_norm.close()
+
+
+# Before begining the project, we need to clean the CSV
+clean_csv()
+clear_csv()
+normalize_csv(cleaned_csv, normalized_csv)

@@ -3,9 +3,9 @@ from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_sc
 import csv
 import random
 import class_list
-import knn
-import decision_tree
-import svm
+import algorithms.knn.knn as knn
+import algorithms.decision_tree.decision_tree as decision_tree
+import algorithms.svm.svm as svm
 
 
 def choose_model():
@@ -94,7 +94,7 @@ def test_all_countries_and_analyze():
     model_prefix = model_name.split("(")[0].strip().lower().replace(" ", "_")
 
     # Read normalized-world-data.csv to keep column names and rows aligned
-    with open("normalized-world-data.csv", mode="r", encoding="utf-8") as f:
+    with open("data/normalized-world-data.csv", mode="r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames
         feature_cols = [col for col in fieldnames if col != "Country"]
@@ -118,7 +118,7 @@ def test_all_countries_and_analyze():
     print(f"\n--- Generating CSV files for {model_name} ---")
     for class_label, class_rows in grouped_rows.items():
         class_slug = class_label.lower().replace(" ", "_")
-        filename = f"{model_prefix}_{class_slug}.csv"
+        filename = f"data/{model_prefix}_{class_slug}.csv"
         with open(filename, mode="w", encoding="utf-8", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=fieldnames)
             writer.writeheader()

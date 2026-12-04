@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score, auc, roc_auc_score, roc_curve
 from sklearn.preprocessing import label_binarize
 import class_list
-import svm
+import algorithms.svm.svm as svm
 
 CLASSES = ["Developed", "Almost Developed", "Barely Developed", "Poor"]
 
