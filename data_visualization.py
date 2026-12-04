@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-df = pd.read_csv("cleaned-world-data.csv")
+df = pd.read_csv("cleared-world-data.csv")
 
 
 
